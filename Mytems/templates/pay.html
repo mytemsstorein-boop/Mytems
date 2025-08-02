@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment - MYTEMS</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #d0f9ff, #ccffe6);
+    }
+
+    header {
+      background-color: #1a1a1a;
+      color: #00ff88;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 3em;
+    }
+
+    header p {
+      font-style: italic;
+      color: #aaffcc;
+      margin-top: 5px;
+    }
+
+    nav {
+      background-color: #111;
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    nav a {
+      color: #00ff88;
+      margin: 0 20px;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+
+    nav a:hover {
+      color: #b3ffda;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 40px auto;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.15);
+    }
+
+    .pay-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      margin-top: 20px;
+    }
+
+    .method {
+      flex: 1 1 350px;
+      text-align: center;
+      margin: 20px;
+    }
+
+    .method img {
+      max-width: 200px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      background-color: #00b36b;
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    .btn:hover {
+      background-color: #009e5e;
+    }
+
+    h3 {
+      color: #111;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>MYTEMS</h1>
+  <p>The only place where you can trust online.</p>
+</header>
+
+<nav>
+  <a href="/">Home</a>
+  <a href="/about">About</a>
+  <a href="/contact">Contact</a>
+  <a href="/cart">Cart</a>
+  <a href="/wishlist">Wishlist</a>
+  <a href="/orders">Orders</a>
+</nav>
+
+<div class="container">
+  <h2 style="text-align:center;">Checkout - {{ product.name }}</h2>
+  <p style="text-align:center;"><strong>Price:</strong> ₹{{ product.price }}</p>
+
+  <div class="pay-section">
+
+    <!-- UPI Payment -->
+    <div class="method">
+      <h3>Pay with UPI</h3>
+      <img src="{{ url_for('static', filename='images/qr.png') }}" alt="QR Code">
+      <p>UPI ID: <strong>6376771259@ibl</strong></p>
+      <form action="/confirm-order" method="POST">
+        <input type="hidden" name="product" value="{{ product.name }}">
+        <input type="hidden" name="payment" value="UPI">
+        <button type="submit" class="btn">I Have Paid</button>
+      </form>
+    </div>
+
+    <!-- COD -->
+    <div class="method">
+      <h3>Cash on Delivery</h3>
+      <form action="/confirm-order" method="POST">
+        <input type="hidden" name="product" value="{{ product.name }}">
+        <input type="hidden" name="payment" value="COD">
+        <button type="submit" class="btn">Place Order (COD)</button>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

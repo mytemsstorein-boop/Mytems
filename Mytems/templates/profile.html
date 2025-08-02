@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Profile - MYTEMS</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #d0f9ff, #ccffe6);
+    }
+
+    header {
+      background-color: #1a1a1a;
+      color: #00ff88;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 3em;
+    }
+
+    header p {
+      font-style: italic;
+      color: #aaffcc;
+      margin-top: 5px;
+    }
+
+    nav {
+      background-color: #111;
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    nav a {
+      color: #00ff88;
+      margin: 0 20px;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+
+    nav a:hover {
+      color: #b3ffda;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.15);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #111;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .btn {
+      background-color: #00b36b;
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #009e5e;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>MYTEMS</h1>
+  <p>The only place where you can trust online.</p>
+</header>
+
+<nav>
+  <a href="/">Home</a>
+  <a href="/about">About</a>
+  <a href="/contact">Contact</a>
+  <a href="/cart">Cart</a>
+  <a href="/wishlist">Wishlist</a>
+  <a href="/orders">Orders</a>
+</nav>
+
+<div class="container">
+  <h2 style="text-align:center;">Your Profile</h2>
+  <form action="/save-profile" method="POST">
+    <label for="name">Full Name:</label>
+    <input type="text" name="name" id="name" value="{{ user.name }}" required>
+
+    <label for="email">Email Address:</label>
+    <input type="email" name="email" id="email" value="{{ user.email }}" readonly>
+
+    <label for="phone">Phone Number:</label>
+    <input type="tel" name="phone" id="phone" value="{{ user.phone }}" required>
+
+    <label for="address">Delivery Address:</label>
+    <textarea name="address" id="address" rows="4" required>{{ user.address }}</textarea>
+
+    <button type="submit" class="btn">Save Profile</button>
+  </form>
+</div>
+
+</body>
+</html>

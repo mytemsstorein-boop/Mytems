@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ product.name }} - MYTEMS</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #d0f9ff, #ccffe6);
+    }
+
+    header {
+      background-color: #1a1a1a;
+      color: #00ff88;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 3em;
+    }
+
+    header p {
+      font-style: italic;
+      color: #aaffcc;
+      margin-top: 5px;
+    }
+
+    nav {
+      background-color: #111;
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    nav a {
+      color: #00ff88;
+      margin: 0 20px;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+
+    nav a:hover {
+      color: #b3ffda;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    .container img {
+      max-width: 250px;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      background-color: #00b36b;
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      background-color: #009e5e;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>MYTEMS</h1>
+  <p>The only place where you can trust online.</p>
+</header>
+
+<nav>
+  <a href="/">Home</a>
+  <a href="/about">About</a>
+  <a href="/contact">Contact</a>
+  <a href="/cart">Cart</a>
+  <a href="/wishlist">Wishlist</a>
+  <a href="/orders">Orders</a>
+</nav>
+
+<div class="container">
+  <h2>{{ product.name }}</h2>
+  <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}">
+  <p><strong>Price:</strong> ₹{{ product.price }}</p>
+  <p><strong>Description:</strong> {{ product.description }}</p>
+  <a href="/order-now/{{ id }}"><button class="btn">Order Now</button></a>
+</div>
+
+</body>
+</html>
